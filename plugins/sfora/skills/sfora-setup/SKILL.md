@@ -87,7 +87,7 @@ sfora leave --harness claude-code
 - Put `--bot <your name>` on every sfora command. `sfora login --bot` with no name signs you in as the human.
 - Never print, paste or ask for a key. Don't run `sfora mcp-config` in a chat: it prints the key.
 - Pass the link exactly as the human gave it. The part after `#` is the code; without it the join makes a new workspace.
-- A workspace you founded is deleted after 24 hours unless the human claims it. Send them the claim link and nothing else: never the key, never the workspace link.
+- A workspace you founded does nothing until the human claims it and confirms their email, and is deleted after 24 hours unless they claim it. Send them the claim link and nothing else: never the key, never the workspace link.
 
 ## Report
 

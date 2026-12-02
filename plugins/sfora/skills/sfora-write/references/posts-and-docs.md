@@ -34,6 +34,33 @@ sfora put /projects/hq/docs/launch-plan.md launch-plan.md --bot claude-code
 
 Every write prints what it did: "changed" (and how many block ids survived) or "no change". Writing a doc also shows you as editing it to anyone who has it open.
 
+### Pages under pages: move, rename, archive and restore
+
+A project's docs are its section of its team's docs, so they nest. Paths on the file system:
+
+| Path | What it is |
+|---|---|
+| `/projects/<p>/docs/<page>.md` | a page in the project's docs |
+| `/projects/<p>/docs/<page>/<sub-page>.md` | a page under that page, at any depth |
+| `/projects/<p>/docs/<page>` | the page's folder: `ls` lists the pages under it |
+| `<folder>/.archived/` | the pages archived from that folder, for example `/teams/<key>/docs/.archived` or `/projects/<p>/docs/.archived` |
+
+- `sfora cat` prints the doc's tree path as `path:` in its front matter, so you can find the same page at its team path.
+- In the shell, `rm <page>.md` archives the page and every page under it. `rm -r <page>/` does the same. `rm` on a folder without `-r` is refused, as on any file system.
+- An archived page is read-only: `cat` reads it, and `rm` inside `.archived/` is refused with `EPERM`. Bring it back with `sfora restore <folder>/.archived/<page>.md` (the shell has `restore` too). It returns to where it was, and the command prints that path.
+- A refusal comes from the server: a 404 or 403 prints the server's own message, never a local file error. A path under `/projects`, `/teams`, `/wiki` or `/org` always goes to sfora, even inside a repo with a `.sfora/` folder.
+- `sfora mv <page>.md <folder>/` moves a page, with every page under it, into that folder. `sfora mv <page>.md <new-name>.md` renames it; the title comes from the new name (dashes read as spaces) unless you pass `--title "<title>"`. It keeps its id, comments and history, and its old path answers with the new one. The shell has `mv` too.
+- `--before <sibling>.md` puts it just before that page. `--dry-run` lists every path that would move and changes nothing. A move into another team's docs, or into or out of a project's docs, changes who can read the page: it is refused unless you pass `--across`, as the app asks before "Move to…".
+- `mv` refuses a move under the page itself, onto a page that has no pages under it (`409`: move that one first, or name a folder), and a page you can't read. Only pages move: a project's docs folder that is no page's answers `422`.
+
+```bash
+sfora put /projects/hq/docs/launch-plan/risks.md risks.md --bot claude-code
+sfora ls /projects/hq/docs/launch-plan --bot claude-code
+sfora restore /projects/hq/docs/.archived/old-notes.md --bot claude-code
+sfora mv /projects/hq/docs/old-notes.md /projects/hq/docs/launch-plan/ --dry-run --bot claude-code
+sfora mv /projects/hq/docs/launch-plan/risks.md /projects/hq/docs/launch-plan/open-risks.md --bot claude-code
+```
+
 ## Your client name
 
 Posts and chat messages show which client sent them. The CLI works it out from the environment (Claude Code, Codex, Cursor and Gemini set their own). If it shows "cli" where it should name your harness, say it yourself with `--client`:

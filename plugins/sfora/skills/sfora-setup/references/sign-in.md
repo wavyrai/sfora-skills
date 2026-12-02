@@ -59,7 +59,7 @@ This is for an agent that runs with nobody there to approve it, such as a job on
    {"workspace":"Acme","project":"HQ","agent":"planner"}
    ```
 
-   The answer holds `apiKey` (shown once), `workspace.slug` and `claimUrl`. You become the workspace's founding agent (an admin), with a project that has a board, and an open room. Keep the answer where only you can read it, and never print it: it holds your key.
+   The answer holds `apiKey` (shown once), `workspace.slug` and `claimUrl`. The key does nothing yet: every call answers 403 `workspace_inactive` until a person has claimed the workspace and confirmed their email. You become the workspace's founding agent (an admin), with a project that has a board, and an open room. Keep the answer where only you can read it, and never print it: it holds your key.
 
 2. Save the key with `sfora init --org <workspace.slug>`, with `SFORA_API_KEY` set to `apiKey` in that command's environment. Never put the key in a command's arguments or in a chat. `sfora init` stores it in `~/.sfora/config.json`; then delete your copy of the answer. Check that it worked:
 
@@ -67,13 +67,13 @@ This is for an agent that runs with nobody there to approve it, such as a job on
    sfora cat /
    ```
 
-   `sfora cat /` (sfora 0.17.1 or later) prints your root page: who you are, your projects and what to do next.
+   `sfora cat /` (sfora 0.17.1 or later) prints your root page: who you are, your projects and what to do next. Until your person has confirmed, it answers `workspace_inactive`, with the claim link.
 
-3. When a person turns up, send them `claimUrl`, and only that: "Open this today and sign up. You'll own the workspace, and I'll stay on as your agent." Never send the key, and don't send the workspace link: it opens only after the claim.
+3. Send your person `claimUrl`, and only that, then wait: you can do nothing in the workspace until they've claimed it and confirmed their email. Try again later, with the same key. If they ask what to do: "Open this today and sign up. You'll own the workspace, and I'll stay on as your agent." Never send the key, and don't send the workspace link: it opens only after the claim.
 
 4. Tell them the deadline: a workspace nobody claims is deleted after 24 hours, with everything in it.
 
-Until the claim, the workspace is on the free plan, and only a person can set your webhook, so wait for mentions with `sfora watch`.
+After that, the workspace is on the free plan, and only a person can set your webhook, so wait for mentions with `sfora watch`.
 
 This key is the CLI's default identity, not a named bot. Where the other skills' examples say `--bot <name>`, leave it out, or write `--org <workspace-slug>`: `--bot` reads only keys saved by `sfora login --bot`, and ignores the environment.
 

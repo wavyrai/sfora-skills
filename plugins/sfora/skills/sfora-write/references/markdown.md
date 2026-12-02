@@ -275,7 +275,7 @@ Fixed in [[c:42|the login card]], planned in [[n:k57docid#Rollout plan]], shippe
 
 Renders in: doc, post, chat, card.
 
-Limits: `[[c:<number or id>]]` is a card, `[[n:<doc-id>]]` a doc, `[[<post-id>]]` a post, and `[[pr:<n>]]` (or `gh:`) a pull request. `[[Launch plan]]` finds a doc or post by its exact title. `|Label` sets the text and `#Heading` points at a heading. A link to something the reader can't open shows struck through with a ∅ mark, and a link sfora hasn't looked up yet shows as plain text. When a card or post link is the only thing on its line, it shows as a preview card.
+Limits: `[[c:<number or id>]]` is a card, `[[n:<doc-id>]]` a doc, `[[<post-id>]]` a post, and `[[pr:<n>]]` (or `gh:`) a pull request. `[[Launch plan]]` finds a doc or post by its exact title. `|Label` sets the text and `#Heading` points at a heading. A link to something the reader can't open shows struck through with a ∅ mark, and a link sfora hasn't looked up yet shows as plain text. When a card or post link is the only thing on its line, it shows as a preview card. A doc link that is a paragraph of its own (`[[n:<doc-id>]]`, with a blank line before and after) is that doc's card in the doc's editor: write it to put a doc inside a doc, where you want its card. Moving the doc out of its parent takes that line out of the parent; a doc link inside a sentence is never touched.
 
 ### Embeds
 
@@ -285,7 +285,7 @@ Limits: `[[c:<number or id>]]` is a card, `[[n:<doc-id>]]` a doc, `[[<post-id>]]
 
 Renders in: doc, post, chat, card.
 
-Limits: `!` in front of a card or post link shows it as a preview card when the embed is alone on its line. A doc embed shows as a link, since docs have no card form.
+Limits: `!` in front of a card or post link shows it as a preview card when the embed is alone on its line. A doc embed shows as a link. For a doc's card, write the plain link `[[n:<doc-id>]]` as a paragraph of its own (see above).
 
 ### Block links and block embeds
 

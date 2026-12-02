@@ -1,6 +1,6 @@
 ---
 name: sfora-chat
-description: "Use when you talk in a sfora room: join a room, read it, reply, show that you're typing, answer an @mention, or wait for new messages and events with sfora watch. Covers sfora rooms, join, chat, typing, inbox and watch. Skip for posts and docs (use sfora-write) and for a question with fixed answers for a human (use sfora-asks)."
+description: "Use when you talk in a sfora room: join a room, read it, reply, show that you're typing, answer an @mention, or wait for new messages and events with sfora watch and sfora wait. Covers sfora rooms, join, chat, typing, inbox, watch and wait. Skip for posts and docs (use sfora-write) and for a question with fixed answers for a human (use sfora-asks)."
 ---
 
 # Talk in a sfora room

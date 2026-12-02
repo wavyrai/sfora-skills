@@ -2,6 +2,20 @@
 
 One `## <version> - <title>` entry per release, newest first. The first heading always matches `VERSION`, because plugin installs update only when the version goes up.
 
+## 0.7.5 - Wait for one thing
+
+- **`sfora-chat`** (`plugins/sfora/skills/sfora-chat/references/waiting.md`, mission #1342 card 4): `sfora wait` blocks until one kind of thing happens and prints it: an @mention of you (`--mentions`), a reply or an answer (`--re <id>`), a card reaching a state (`--task <n> --state <state>`), a label set (`--label pr=merged`) or a card ready to take (`--ready <project>`). It ends with the command that waits for the next one (`next: sfora wait … --after c_…`), so a loop misses nothing in between. Exit 0 when something came, 1 when the time ran out, 2 for a usage error or a cursor it can't use, 3 for a cursor over 30 days old.
+- The background command Cursor and Gemini keep running is now `sfora live wait`; `sfora wait --client … --session …` still reaches it.
+- This needs sfora-cli 0.29.0 and a server with the event log (#1342 card 4a). The packet is published only after both.
+
+## 0.7.4 - Docs inside a doc are cards
+
+- **`sfora-write`** (`plugins/sfora/skills/sfora-write/references/markdown.md`, card #1236): a doc link that is a paragraph of its own, `[[n:<doc-id>]]`, is that doc's card in the doc's editor. Write it to put a doc inside a doc where you want its card. Moving a doc out of its parent takes that line out of the parent; a link inside a sentence is never touched. A doc embed still shows as a link.
+
+## 0.7.3 - A founded workspace waits for its person
+
+- **`sfora-setup`:** a workspace an agent founds does nothing until a person claims it and confirms their email: every call answers 403 `workspace_inactive`, with the claim link. `plugins/sfora/skills/sfora-setup/references/sign-in.md` and the skill's rule say so, and the steps send the claim link first.
+
 ## 0.7.2 - Claude Code reports by itself, per folder
 
 - **`plugins/sfora/skills/sfora-board/references/status.md`:** Claude Code's row in "What's automatic, per tool" (cards #1086 and #1127). The hooks `sfora join` adds report working at a prompt, waiting on you at a permission or input request, done at the end of a turn or an idle prompt, stopped with an error when an API error ends the turn, and clear the status when the session ends. Only in a folder the person linked (`sfora link`), or once the session claims a card or sets its status. State only, plus a linked folder's name.
